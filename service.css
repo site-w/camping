@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.service-page-body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: #21313a;
+    background: #ffffff;
+}
+
+.service-page-body .navbar {
+    background: transparent;
+    box-shadow: none;
+}
+
+.service-page-body .navbar-link {
+    color: #fff;
+}
+
+.service-page-body .navbar-link:hover {
+    color: #E18964;
+}
+
+.service-page-body .navbar.navbar-scrolled {
+    background: linear-gradient(to right, #a8d5e8 0%, #d4ebf5 50%, #a8d5e8 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.service-page-body .navbar.navbar-scrolled .navbar-link {
+    color: #1f2f39;
+}
+
+.service-page-body .logo-transparent { opacity: 1; }
+.service-page-body .logo-solid { opacity: 0; }
+
+.service-page-body .navbar.navbar-scrolled .logo-transparent { opacity: 0; }
+.service-page-body .navbar.navbar-scrolled .logo-solid { opacity: 1; }
+
+.service-page {
+    padding-top: 0;
+    padding-bottom: 1.5rem;
+}
+
+.service-hero {
+    width: 100vw;
+    margin-top: -1px;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 0 2rem;
+}
+
+.service-hero-banner {
+    position: relative;
+    height: 100vh;
+    min-height: 25rem;
+    overflow: hidden;
+}
+
+.service-hero-bg {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+}
+
+.service-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.service-hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    height: 100%;
+    height: 100%;
+}
+
+.service-hero-text h1 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.3rem, 5vw, 4.6rem);
+    line-height: 1.02;
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.service-filter-bar {
+    width: min(1180px, calc(100% - 1.8rem));
+    margin: 1.2rem auto 1rem;
+    padding: 0.8rem 1rem;
+    border: 4px solid #d98661;
+    border-radius: 16px;
+    background: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.service-filter-link {
+    text-decoration: none;
+    color: #0f1c5a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: center;
+    padding: 0.3rem 0.2rem;
+    border-radius: 8px;
+}
+
+.service-filter-link:hover,
+.service-filter-link:focus-visible {
+    color: #d98661;
+    outline: none;
+}
+
+.service-category-section {
+    width: min(1280px, calc(100% - 1.4rem));
+    margin: 0 auto 1.8rem;
+    scroll-margin-top: 8.4rem;
+}
+
+.service-category-banner {
+    background: #DFF1FC;
+    border-radius: 0;
+    padding: 2.2rem 0 1.7rem 0;
+    text-align: center;
+    box-shadow: none;
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    position: relative;
+    left: 0;
+    right: 0;
+    margin-bottom: 3.5rem;
+}
+
+.service-category-banner h2 {
+    margin: 0;
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    color: #b35f30;
+    font-size: 7.5rem;
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.service-cards-grid {
+    margin-top: 3.5rem;
+    margin-bottom: 5rem;
+    grid-template-columns: repeat(3, minmax(250px, 1fr));
+    gap: 1.75rem 1.5rem;
+}
+
+.service-card {
+    perspective: 1200px;
+    width: min(100%, 370px);
+    min-height: 29rem;
+    justify-self: center;
+}
+
+.service-card-inner {
+    position: relative;
+    width: 100%;
+    min-height: 29rem;
+    transform-style: preserve-3d;
+    transition: transform 0.62s ease;
+}
+
+.service-card:hover .service-card-inner,
+.service-card:focus-within .service-card-inner {
+    transform: rotateY(180deg);
+}
+
+.service-card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 8px 22px rgba(24, 39, 60, 0.16);
+    background: #cde3f2;
+}
+
+.service-card-image {
+    width: 100%;
+    height: 10.6rem;
+    object-fit: cover;
+    display: block;
+}
+
+.service-card-front {
+    display: grid;
+    grid-template-rows: 10.6rem auto;
+    align-items: start;
+}
+
+.service-card-front-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10.6rem;
+    background: linear-gradient(to bottom, rgba(11, 31, 58, 0.15), rgba(11, 31, 58, 0.42));
+}
+
+.service-card-front h3 {
+    position: absolute;
+    top: 3.5rem;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0;
+    color: #6DACDE;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-align: center;
+    z-index: 2;
+    backface-visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.service-card-face.service-card-back ~ .service-card-front h3,
+.service-card-back .service-card-front h3 {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.service-card-front h3::before {
+    content: attr(data-title);
+    position: absolute;
+    left: 49.5%;
+    top: -0.11em;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    pointer-events: none;
+    filter: none;
+    /* Décalage pour effet ombre/dédoublement */
+    /* Ajuste le décalage selon l'effet souhaité */
+    /* Ex : 3px à droite et 3px en bas */
+    margin-right: 1.5rem;
+    margin-bottom: 1.5rem;
+    opacity: 1;
+}
+
+.service-card-icon-wrap {
+    position: absolute;
+    top: 7.05rem;
+    left: 50%;
+    transform: translateX(-50%);
+        margin-left: 0.04em;
+        margin-top: 0.04em;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid #63a7db;
+    background: #eaf4fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.service-card-icon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.service-card-points {
+    margin: auto;
+    padding: 0;
+    color: #10295e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+.service-card-points li {
+    margin: 0.35rem 0;
+}
+
+.service-card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card-back .service-card-image {
+    filter: none !important;
+    object-fit: cover;
+    width: 100%;
+    height: 10.6rem;
+    display: block;
+    box-shadow: none;
+    opacity: 1;
+}
+
+.service-card-back-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(236, 246, 253, 0.04), rgba(214, 233, 247, 0.9) 10.6rem, rgba(214, 233, 247, 0.98) 100%);
+}
+
+.service-card-back-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    padding: 1.2rem 0.95rem 0.9rem 0.95rem;
+}
+
+
+
+.service-card-back-content p {
+    margin: 0;
+    color: #1e3268;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+@media (max-width: 980px) {
+    .service-hero-banner {
+        height: 34rem;
+    }
+
+    .service-hero-bg {
+        height: 34rem;
+    }
+
+    .service-cards-grid {
+        grid-template-columns: repeat(2, minmax(250px, 1fr));
+    }
+
+    .service-card {
+        width: min(100%, 360px);
+    }
+}
+
+@media (max-width: 680px) {
+    .service-hero-banner {
+        height: 27rem;
+    }
+
+    .service-hero-bg {
+        height: 27rem;
+    }
+
+    .service-filter-bar {
+        width: calc(100% - 1rem);
+        gap: 0.25rem 0.45rem;
+        border-width: 3px;
+    }
+
+    .service-filter-link {
+        font-size: 0.82rem;
+        line-height: 1.08;
+    }
+
+    .service-category-section {
+        width: calc(100% - 1rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .service-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

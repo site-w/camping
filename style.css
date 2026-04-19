@@ -1,0 +1,885 @@
+﻿/* ============================================================
+   GLOBAL
+============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #000000;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ---- Titres de section (style calligraphie) ---- */
+.pg-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: #B35F30;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* ---- Bouton orange contour (réutilisable) ---- */
+.btn-outline-orange {
+    display: inline-block;
+    border: 2px solid #E18964;
+    color: #F4E7D4;
+    background: #E18964;
+    padding: 0.82rem 1.3rem;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+}
+.btn-outline-orange:hover {
+    background: #F4E7D4;
+    border-color: #E18964;
+    color: #E18964;
+}
+
+/* ---- Sections generiques ---- */
+.pg-section {
+    text-align: center;
+}
+
+body > section + section {
+    margin-top: clamp(1.6rem, 3.4vw, 3rem);
+}
+
+.hero-scroll-anchor {
+    height: 5px;
+    background: transparent;
+    scroll-margin-top: 5.5rem;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    margin-top: -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+}
+
+.hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    padding-top: 50px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: clamp(2rem, 5vh, 4.2rem);
+}
+
+.hero-watermark {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3rem, 10vw, 9rem);
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    opacity: 0.12;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero-content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.hero-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1rem, 2.6vw, 1.7rem);
+    letter-spacing: 0.3em;
+    color: #f5d8c0;
+    text-transform: uppercase;
+}
+
+.hero-btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    gap: 0.9rem 1.15rem;
+    row-gap: 1.6rem;
+    justify-content: center;
+    width: min(410px, 94vw);
+    margin-top: 0.6rem;
+}
+
+.btn-hero-outline,
+.btn-hero-fill {
+    border: 2px solid #E18964;
+    color: #F4E7D4;
+    background: #E18964;
+    padding: 0.82rem 2.2rem;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-btns a:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 210px;
+    background: #F3B486;
+    border-color: #F3B486;
+}
+
+.btn-hero-outline:hover,
+.btn-hero-fill:hover {
+    background: #F4E7D4;
+    border-color: #E18964;
+    color: #E18964;
+}
+
+.hero-btns a:nth-child(3):hover {
+    background: #F4E7D4;
+    border-color: #E18964;
+    color: #E18964;
+}
+
+.hero-arrow {
+    font-size: 5.8rem;
+    font-weight: 700;
+    color: #F3B486;
+    text-decoration: none;
+    margin-top: 1rem;
+    animation: bounceDown 1.8s infinite;
+    line-height: 1;
+    text-shadow: 0 1px 0 #F3B486;
+}
+@keyframes bounceDown {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(8px); }
+}
+
+.back-to-top-arrow {
+    display: block;
+    width: fit-content;
+    margin: 1.25rem auto 1.75rem;
+    animation: bounceUp 1.8s infinite;
+}
+
+@keyframes bounceUp {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+/* ============================================================
+   SEJOUR
+============================================================ */
+.sejour-section {
+    background: #fff;
+}
+
+#sejour .pg-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: 120px;
+    line-height: 1;
+}
+
+#sejour .pg-lead {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+#sejour .pg-desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #000000;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+}
+
+.sejour-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.6rem 4.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sejour-flower-card {
+    position: relative;
+    width: 520px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: center;
+    text-decoration: none;
+    padding-top: 5rem;
+}
+
+.sejour-flower-bg {
+    position: absolute;
+    inset: 6px auto auto 34%;
+    width: 640px;
+    height: 490px;
+    transform: translateX(-50%);
+    z-index: 0;
+    transition: transform 0.35s ease;
+}
+
+.sejour-flower-orange .sejour-flower-bg {
+    inset: 6px auto auto 35%;
+}
+
+.sejour-flower-card:hover .sejour-flower-bg {
+    transform: translateX(-50%) scale(1.12);
+}
+
+.sejour-flower-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sejour-label {
+    position: absolute;
+    top: -0.2rem;
+    right: 1.5rem;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.sejour-flower-blue .sejour-label { color: #1d4f98; }
+.sejour-flower-orange .sejour-label { color: #b16036; }
+
+.sejour-mosaic {
+    position: relative;
+    z-index: 2;
+    width: 360px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.sejour-mosaic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.mosaic-main {
+    min-height: 255px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.mosaic-side {
+    display: grid;
+    gap: 10px;
+    grid-template-rows: 1fr 1fr;
+}
+
+.mosaic-side img {
+    min-height: 122px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* ============================================================
+   LE CAMPING
+============================================================ */
+.camping-section { background: #F4E7D4; padding: 4.5rem; }
+
+#camping .pg-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: 120px;
+    line-height: 1;
+    margin-bottom: 2.2rem;
+}
+
+.camping-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+         background: transparent;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.camping-img-wrap {
+    flex: 0 0 380px;
+    position: relative;
+    border-radius: 12px;
+    overflow: visible;
+    z-index: 1;
+}
+
+.camping-img-wrap::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 100%;
+    height: 280px;
+    background: #6DACDE;
+    border-radius: 12px;
+    z-index: -1;
+}
+.camping-img-wrap img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    transition: transform 0.35s ease;
+}
+
+.camping-img-wrap:hover img {
+    transform: scale(1.04);
+}
+
+.camping-text { flex: 1; min-width: 260px; }
+.camping-text h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #222;
+}
+.camping-text p {
+    font-family: 'verdana', sans-serif;
+    line-height: 1.8;
+    color: #000000;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.btn-camping{
+    display: inline-block;
+    border: 2px solid #E18964;
+    color: #F4E7D4;
+    background: #E18964;
+    padding: 0.82rem 2.2rem;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-camping:hover {
+    background: #F4E7D4;
+    border-color: #E18964;
+    color: #E18964;
+}
+
+.camping-text .btn-camping { margin-top: 2.3rem; }
+
+/* ============================================================
+   NOS SERVICES
+============================================================ */
+.services-section { background: #fff; }
+
+#services .pg-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: 120px;
+    line-height: 1;
+    margin-bottom: 2.2rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto 1.5rem;
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.7rem;
+}
+
+.service-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #e8d5c8;
+    transition: transform 0.3s, border-color 0.3s;
+}
+.service-circle:hover { transform: scale(1.07); border-color: transparent; }
+.service-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+.service-circle-1 { border-color: #F3B486;}
+.service-circle-2 { border-color: #8EA991;}
+.service-circle-3 { border-color: #184C9B;}
+.service-circle-4 { border-color: #1C625D;}
+.service-circle-5 { border-color: #E18964;}
+
+.service-item h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #333;
+}
+.services-grid .service-item:nth-child(1) h4 { color: #F3B486; }
+.services-grid .service-item:nth-child(2) h4 { color: #8EA991; }
+.services-grid .service-item:nth-child(3) h4 { color: #184C9B; }
+.services-grid .service-item:nth-child(4) h4 { color: #1C625D; }
+.services-grid .service-item:nth-child(5) h4 { color: #E18964; }
+.text-blue { color: #4a9ab5; }
+.service-item p { font-size: 0.78rem; color: #000000; line-height: 1.5; text-align: center; }
+
+.services-btn, .destination-btn, .avis-btn { margin-top: 2rem; }
+
+#destination .pg-title,
+#avis .pg-title,
+.boutique-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: 120px;
+    line-height: 1;
+    margin-bottom: 2.2rem;
+}
+
+/* ============================================================
+   OU NOUS TROUVER
+============================================================ */
+.location-section {
+    background: #F4E7D4;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+}
+
+#localisation .pg-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: clamp(3.2rem, 9vw, 6rem);
+    line-height: 1;
+    margin-bottom: 2.5rem;
+}
+
+.location-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(380px, 1.35fr);
+    align-items: center;
+    gap: 2.4rem;
+}
+
+.location-france-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    gap: 1rem;
+}
+
+.france-shape {
+    width: min(420px, 86vw);
+    position: relative;
+}
+
+.france-shape img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.location-coords {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.55rem);
+    font-weight: 700;
+    color: #0e2a6c;
+    text-align: center;
+}
+
+.location-map-card {
+    background: #dff1fc;
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.location-map-card iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+}
+
+/* ============================================================
+   DESTINATION
+============================================================ */
+
+.destination-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.destination-card {
+    position: relative;
+    width: 350px;
+    height: 430px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s, filter 0.4s;
+}
+.destination-card:hover img {
+    transform: scale(1.08);
+    filter: grayscale(100%);
+}
+
+.destination-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 1rem;
+    text-align: left;
+}
+
+.destination-text-block {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 0.7rem 0.85rem;
+}
+
+.destination-text-block h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.35rem;
+}
+.destination-text-block p {
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #000;
+    line-height: 1.35;
+}
+
+.btn-dest {
+    display: inline-block;
+    align-self: flex-start;
+    border: 2px solid #E18964;
+    color: #F4E7D4;
+    background: #E18964;
+    padding: 0.82rem 2.2rem;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    width: auto;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.btn-dest:hover {
+    background: #F4E7D4;
+    border-color: #E18964;
+    color: #E18964;
+}
+
+/* ============================================================
+   AVIS
+============================================================ */
+.avis-section { background: #fff; }
+
+.avis-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    margin: 0 auto;
+}
+
+.avis-card {
+    background: #DFF1FC;
+    border: 2px solid #6DACDE;
+    border-radius: 16px;
+    padding: 0.9rem 0.85rem 1rem;
+    width: 17rem;
+    height: 18.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    box-shadow: 3px 4px 0 rgba(94, 102, 166, 0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.avis-card:hover { transform: translateY(-4px); box-shadow: 5px 8px 0 rgba(94, 102, 166, 0.5); }
+
+.avis-score {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #de8961;
+    align-self: center;
+    line-height: 1;
+}
+
+.avis-peaks {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 0;
+}
+
+.avis-peaks img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+}
+
+.avis-peaks img.is-empty {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.avis-author-pill {
+    align-self: center;
+    margin-top: 0.45rem;
+    background: #e7dcc9;
+    border: 0.1875rem solid #de8961;
+    border-radius: 999px;
+    width: 7rem;
+    min-width: 7rem;
+    max-width: 7rem;
+    flex: 0 0 7rem;
+    height: 2.9375rem;
+    min-height: 2.9375rem;
+    max-height: 2.9375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+    color: #de8961;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.avis-card p {
+    margin-top: 0.55rem;
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.8rem;
+    color: #23386b;
+    line-height: 1.25;
+    text-align: left;
+}
+
+/* ============================================================
+   BOUTIQUE
+============================================================ */
+.boutique-section {
+    width: 100%;
+    padding: 0;
+}
+
+.boutique-banner {
+    position: relative;
+    width: min(1600px, 100%);
+    max-height: 705px;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 1.375rem solid #DFF1FC;
+}
+
+.boutique-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 705px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.boutique-banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 4% 10% 28%;
+}
+
+.btn-boutique {
+    display: inline-block;
+    border: 2px solid #427BBC;
+    color: #fff;
+    background: #427BBC;
+    padding: 0.82rem 2.2rem;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-boutique:hover {
+    background: #C3E6FA;
+    border: 0.1875rem solid #427BBC;
+    color: #427BBC;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+    .camping-inner { flex-direction: column; text-align: center; }
+    .camping-img-wrap { flex: none; width: 100%; max-width: 420px; margin: 0 auto; }
+    .camping-text { text-align: center; }
+    .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .location-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 2rem;
+    }
+    .location-map-card {
+        width: min(760px, 100%);
+        min-height: 320px;
+    }
+    .sejour-flower-card {
+        width: min(490px, 95vw);
+        min-height: 370px;
+    }
+    .sejour-label { font-size: 1.7rem; }
+    .sejour-mosaic { width: min(350px, 86vw); }
+    .sejour-flower-bg {
+        width: 560px;
+        height: 430px;
+        inset: 12px auto auto 37%;
+    }
+    .sejour-flower-orange .sejour-flower-bg { inset: 12px auto auto 38%; }
+    .destination-card { width: 280px; }
+}
+
+@media (max-width: 640px) {
+    .hero-btns {
+        width: min(360px, 94vw);
+        gap: 0.75rem 0.95rem;
+    }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .location-section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .location-map-card {
+        min-height: 240px;
+    }
+    .france-label {
+        font-size: 1.15rem;
+    }
+    .btn-hero-outline,
+    .btn-hero-fill {
+        font-size: 0.9rem;
+        padding: 0.68rem 1.6rem;
+    }
+    .hero-btns a:nth-child(3) {
+        min-width: 190px;
+    }
+    .destination-card { width: 100%; max-width: 360px; }
+    .avis-card { width: 90%; max-width: 320px; }
+    .sejour-flower-card {
+        width: min(400px, 96vw);
+        min-height: 350px;
+    }
+    .sejour-label { font-size: 1.4rem; }
+    .sejour-mosaic {
+        width: min(320px, 90vw);
+        gap: 8px;
+    }
+    .mosaic-main { min-height: 220px; }
+    .mosaic-side { gap: 8px; }
+    .mosaic-side img { min-height: 106px; }
+    .sejour-flower-bg {
+        width: 490px;
+        height: 380px;
+        inset: 18px auto auto 38%;
+    }
+    .sejour-flower-orange .sejour-flower-bg { inset: 18px auto auto 39%; }
+}

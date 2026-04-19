@@ -1,0 +1,297 @@
+/* --- Ajouts pour fiche produit détail moderne --- */
+.boutique-detail-accroche {
+    margin: 0.7rem 0 1.1rem 0;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1.08rem;
+    color: #2d4455;
+    font-style: italic;
+}
+
+.boutique-detail-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #e18964;
+    margin: 1.1rem 0 0.7rem 0;
+}
+
+.boutique-detail-alternatives {
+    margin: 0.7rem 0 1.1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 1rem;
+}
+.boutique-detail-alternatives span:first-child {
+    color: #21313a;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+.boutique-detail-alternative-chip {
+    border-radius: 999px;
+    border: 1.5px solid #e18964;
+    background: #fff6ee;
+    color: #e18964;
+    padding: 0.22rem 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+}
+.boutique-detail-alternative-chip:hover {
+    background: #e18964;
+    color: #fff;
+}
+
+.boutique-detail-cart-form {
+    margin: 1.2rem 0 0.7rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+}
+.boutique-detail-qty-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #f7fbfe;
+    border-radius: 8px;
+    border: 1px solid #dbeaf3;
+    padding: 0.18rem 0.7rem;
+}
+.qty-btn {
+    border: none;
+    background: none;
+    color: #e18964;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 0.4rem;
+    transition: color 0.2s;
+}
+.qty-btn:active {
+    color: #ad5d39;
+}
+#qty-input {
+    width: 2.2rem;
+    text-align: center;
+    font-size: 1.1rem;
+    border: none;
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #21313a;
+}
+.boutique-detail-cart-btn {
+    border-radius: 8px;
+    border: 2px solid #e18964;
+    background: #fff6ee;
+    color: #e18964;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 0.55rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.boutique-detail-cart-btn:hover {
+    background: #e18964;
+    color: #fff;
+}
+.boutique-detail-livraison {
+    margin-top: 0.7rem;
+    color: #2d4455;
+    font-size: 1.05rem;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+}
+.boutique-detail-avis-link {
+    margin-left: 0.7rem;
+    font-size: 0.98rem;
+    color: #e18964;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+.boutique-detail-avis-link:hover {
+    color: #ad5d39;
+}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body.boutique-detail-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Open Sans', sans-serif;
+    background: #f6fbff;
+    color: #1f2f39;
+}
+
+.boutique-detail-body .navbar {
+    background: linear-gradient(to right, #a8d5e8 0%, #d4ebf5 50%, #a8d5e8 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.boutique-detail-body .logo-transparent {
+    opacity: 0;
+}
+
+.boutique-detail-body .logo-solid {
+    opacity: 1;
+}
+
+.boutique-detail-body .navbar-link {
+    color: #1f2f39;
+}
+
+.boutique-detail-page {
+    width: min(1120px, calc(100% - 1.8rem));
+    margin: 0 auto;
+    padding: 7.2rem 0 2.8rem;
+}
+
+.boutique-back-link {
+    display: inline-flex;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 2px solid #da825b;
+    color: #da825b;
+    background: #fff;
+    padding: 0.45rem 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.boutique-back-link:hover,
+.boutique-back-link:focus-visible {
+    background: #da825b;
+    color: #fff;
+    outline: none;
+}
+
+.boutique-detail-card {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    border: 1px solid #dcecf6;
+    border-radius: 16px;
+    background: #fff;
+    padding: 1rem;
+    box-shadow: 0 12px 28px rgba(20, 44, 59, 0.08);
+}
+
+.boutique-detail-main-image {
+    width: 100%;
+    border-radius: 12px;
+    height: clamp(18rem, 44vw, 30rem);
+    object-fit: cover;
+    display: block;
+}
+
+.boutique-detail-gallery {
+    margin-top: 0.8rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(70px, 1fr));
+    gap: 0.55rem;
+}
+
+.boutique-detail-thumb {
+    width: 100%;
+    height: 4.9rem;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.boutique-detail-thumb:hover,
+.boutique-detail-thumb.is-active {
+    border-color: #da825b;
+}
+
+.boutique-detail-info h1 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.8vw, 2.3rem);
+    color: #1a3242;
+}
+
+.boutique-detail-meta {
+    margin-top: 0.4rem;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.boutique-detail-category {
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid #c9ddea;
+    background: #f2f9fd;
+    color: #36546a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    padding: 0.22rem 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.boutique-detail-rating {
+    margin: 0;
+    color: #cf744b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.boutique-detail-text {
+    margin-top: 1rem;
+    border-radius: 12px;
+    background: #f7fbfe;
+    border: 1px solid #dbeaf3;
+    padding: 0.9rem;
+    line-height: 1.5;
+    color: #2d4455;
+}
+
+.boutique-detail-empty {
+    margin-top: 1rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #f0dacd;
+    padding: 1.1rem;
+    color: #8c4d2e;
+    font-family: 'Montserrat', sans-serif;
+}
+
+@media (max-width: 900px) {
+    .boutique-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .boutique-detail-gallery {
+        grid-template-columns: repeat(3, minmax(65px, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .boutique-detail-page {
+        padding-top: 6.3rem;
+    }
+
+    .boutique-detail-gallery {
+        grid-template-columns: repeat(2, minmax(65px, 1fr));
+    }
+}

@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap');
+
+@font-face {
+    font-family: 'Celestial Silence';
+    src: url('fonts/CelestialSilence-Regular.woff2') format('woff2'),
+         url('fonts/CelestialSilence-Regular.woff') format('woff');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.avis-page-body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: #121920;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+.avis-page-body .navbar {
+    background: linear-gradient(to right, #a8d5e8 0%, #d4ebf5 50%, #a8d5e8 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.avis-page-body .navbar-link {
+    color: #10161b;
+}
+
+.avis-page-body .navbar-link:hover {
+    color: #e18964;
+}
+
+.avis-page-body .logo-transparent {
+    opacity: 0;
+}
+
+.avis-page-body .logo-solid {
+    opacity: 1;
+}
+
+
+
+.avis-page-main > section {
+    border-radius: 0;
+}
+
+
+
+.avis-title-band h1 {
+    margin: 0;
+    color: #b35f30;
+    font-family: 'Celestial Silence', 'Dancing Script', cursive;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+}
+
+.avis-form-section {
+    background: transparent;
+    padding: clamp(2.3rem, 5vw, 3.2rem) 1rem clamp(2.8rem, 5.5vw, 4rem);
+}
+
+.avis-form-card {
+    width: min(38rem, 98vw);
+    margin: 0 auto;
+    background: #bdd8e8;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 0.9rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 1.1rem 1.1rem 1.4rem;
+}
+
+.avis-form-card h2 {
+    margin: 0 0 1.1rem;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    color: #df7f57;
+}
+
+.avis-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: stretch;
+}
+
+.avis-form input,
+.avis-form textarea {
+    width: 100%;
+    border: 0;
+    outline: none;
+    border-radius: 0.7rem;
+    background: #ffffff;
+    color: #222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 1.8vw, 1.6rem);
+    padding: 0.8rem 0.95rem;
+}
+
+.avis-form input[name="email"] {
+    margin-top: 0.7rem;
+}
+.avis-form textarea[name="review"] {
+    margin-top: 0.5rem;
+}
+
+.avis-form input::placeholder,
+.avis-form textarea::placeholder {
+    color: #df7f57;
+    opacity: 1;
+}
+
+.avis-form textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.avis-rating-wrap p,
+.avis-source-wrap p {
+    margin: 0 0 0.35rem;
+    color: #df7f57;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1rem, 1.7vw, 1.45rem);
+    font-weight: 700;
+}
+
+.avis-stars {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.avis-star {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.avis-star.selected .tente-svg svg polygon:first-child {
+    fill: #c45731;
+    stroke: #c45731;
+}
+.avis-star .tente-svg svg polygon:first-child {
+    transition: fill 0.2s, stroke 0.2s;
+}
+.avis-star:active {
+    transform: scale(0.95);
+}
+
+.avis-source-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.avis-source-chip {
+    border: 0;
+    border-radius: 999px;
+    background: #de8961;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.36rem 0.55rem;
+    line-height: 1.05;
+    min-height: 2.05rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.avis-source-chip.selected {
+    background: #b35f30;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(179,95,48,0.18);
+    border: 2px solid #fff;
+    outline: 2px solid #b35f30;
+    outline-offset: 1px;
+    z-index: 1;
+}
+
+.avis-source-chip:hover, .avis-source-chip.selected:hover {
+    background: #e18964;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(223,127,87,0.18);
+}
+
+.avis-submit-btn {
+    margin: 1rem auto 0;
+    width: min(13rem, 100%);
+    border: 2px solid #de8961;
+    border-radius: 999px;
+    background: #de8961;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    padding: 0.78rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.avis-submit-btn:hover {
+    background: #f4e7d4;
+    border-color: #e18964;
+    color: #e18964;
+}
+
+@media (max-width: 900px) {
+    .avis-source-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .avis-page-main {
+        padding-top: 4.2rem;
+    }
+
+    .avis-title-band {
+        padding: 2.4rem 0.8rem;
+    }
+
+    .avis-form-section {
+        padding: 1.7rem 0.8rem 2.2rem;
+    }
+
+    .avis-form-card h2 {
+        margin-bottom: 0.8rem;
+    }
+
+    .avis-source-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .avis-submit-btn {
+        font-size: 1.2rem;
+    }
+}

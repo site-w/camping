@@ -1,0 +1,614 @@
+/* Décalage pour les ancres afin qu'elles apparaissent plus haut */
+section[id^="tarifs-"] {
+    scroll-margin-top: 110px;
+}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.tarifs-page-body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: #21313a;
+    background: #fff;
+}
+
+.tarifs-page-body .navbar {
+    background: transparent;
+    box-shadow: none;
+}
+
+.tarifs-page-body .navbar-link {
+    color: #fff;
+}
+
+.tarifs-page-body .navbar-link:hover {
+    color: #E18964;
+}
+
+.tarifs-page-body .navbar.navbar-scrolled {
+    background: linear-gradient(to right, #a8d5e8 0%, #d4ebf5 50%, #a8d5e8 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tarifs-page-body .navbar.navbar-scrolled .navbar-link {
+    color: #1f2f39;
+}
+
+.tarifs-page-body .logo-transparent { opacity: 1; }
+.tarifs-page-body .logo-solid { opacity: 0; }
+
+.tarifs-page-body .navbar.navbar-scrolled .logo-transparent { opacity: 0; }
+.tarifs-page-body .navbar.navbar-scrolled .logo-solid { opacity: 1; }
+
+.tarifs-page {
+    padding-top: 0;
+}
+
+.tarifs-hero {
+    width: 100vw;
+    margin-top: -1px;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 0 2rem;
+}
+
+.tarifs-hero-banner {
+    position: relative;
+    min-height: clamp(24rem, 46vw, 32rem);
+    overflow: hidden;
+}
+
+.tarifs-hero-bg {
+    width: 100%;
+    height: clamp(24rem, 46vw, 32rem);
+    object-fit: cover;
+    display: block;
+}
+
+.tarifs-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.tarifs-hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.tarifs-hero-text h1 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.3rem, 5vw, 4.6rem);
+    line-height: 1.02;
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+.tarifs-hero-card-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    width: min(1030px, 100%);
+    margin: -10rem auto 0;
+}
+
+.tarifs-hero-thumb {
+    position: relative;
+    z-index: 3;
+    width: 16rem;
+    flex: 0 0 16rem;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(55, 36, 21, 0.22);
+}
+
+.tarifs-hero-thumb img {
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+    display: block;
+}
+
+.tarifs-hero-card {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f3e4cf;
+    border-radius: 0.9rem;
+    padding: 3rem 2rem 2.1rem 3.1rem;
+    box-shadow: 0 10px 24px rgba(79, 61, 42, 0.18);
+    min-height: 15rem;
+    margin-top: 2rem;
+    margin-left: -1.1rem;
+}
+
+.tarifs-hero-card p {
+    margin: 0 0 1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.05rem, 2vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.12;
+    color: #1a1a1a;
+}
+
+.tarifs-hero-card p strong {
+    font-weight: 700;
+}
+
+.tarifs-hero-card p:last-child {
+    margin-bottom: 0;
+}
+
+.tarifs-intro {
+    width: min(1220px, 100%);
+    margin: 0 auto;
+    padding: 1.2rem 1rem 5rem;
+}
+
+.tarifs-title {
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: 120px;
+    color: #B35F30;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.tarifs-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+    justify-items: center;
+    padding-bottom: 0.8rem;
+}
+
+.tarifs-category-card {
+    position: relative;
+    width: min(100%, 17.5rem);
+    border-radius: 1rem;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(64, 60, 56, 0.12);
+}
+
+.tarifs-category-card img {
+    width: 100%;
+    height: 17.5rem;
+    object-fit: cover;
+    display: block;
+}
+
+.tarifs-category-card span {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    min-width: 10.8rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    background: #eca074;
+    color: #fff7ef;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pricing-section {
+    width: min(900px, 100%);
+    margin: 0 auto 5rem;
+    padding: 0 1rem;
+}
+
+.tarifs-period-filter {
+    --period-base: #6DACDE;
+    --period-hover-bg: #C3E6FA;
+    --period-text: #fff;
+    width: min(850px, 100%);
+    margin: 0 auto 0rem;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.45rem;
+    align-items: end;
+}
+
+/* Spécifique pour chalets : 8 boutons en ligne */
+#tarifs-chalets.tarifs-period-filter {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.tarifs-period-filter-orange {
+    --period-base: #E18964;
+    --period-hover-bg: #F4E7D4;
+    --period-text: #F4E7D4;
+}
+
+.tarifs-period-filter-green {
+    --period-base: #8EA991;
+    --period-hover-bg: #E9F4EA;
+    --period-text: #E9F4EA;
+}
+
+.tarifs-period-btn {
+    border: 0.1875rem solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.7rem;
+    min-height: 2.7rem;
+    max-height: 2.7rem;
+    padding: 0.22rem;
+    border-radius: 0.8rem 0.8rem 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: center;
+    color: var(--period-text);
+    background: var(--period-base);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.tarifs-period-btn:hover,
+.tarifs-period-btn.is-active {
+    border-color: var(--period-base);
+    background: var(--period-hover-bg);
+    color: var(--period-base);
+}
+
+.tarifs-period-btn:hover {
+    transform: translateY(-1px);
+}
+
+.pricing-image-section {
+    margin-bottom: 5rem;
+}
+
+.pricing-image {
+    display: block;
+    width: min(1170px, 100%);
+    margin: 0 auto;
+    height: auto;
+}
+
+.season-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: min(960px, 100%);
+    margin: 0 auto -0.1rem;
+}
+
+.season-tabs span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.35rem;
+    padding: 0.4rem;
+    border-radius: 0.8rem 0.8rem 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: center;
+    color: #fff;
+}
+
+.season-tabs-blue span { background: #78afe5; }
+.season-tabs-orange span { background: #e5946b; }
+.season-tabs-green span { background: #9cb69a; }
+
+.pricing-card {
+    position: relative;
+    border-radius: 1.1rem;
+    padding: 1.25rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.pricing-card::before,
+.pricing-card::after {
+    content: '';
+    position: absolute;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    width: 1.2rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.9;
+}
+
+.pricing-card::before { left: 0.7rem; }
+.pricing-card::after { right: 0.7rem; }
+
+.pricing-card-blue {
+    background: #d7ebfb;
+    color: #69a8e5;
+}
+
+.pricing-card-orange {
+    background: #f8eadc;
+    color: #ea9267;
+}
+
+.pricing-card-green {
+    background: #edf5ea;
+    color: #97b39a;
+}
+
+.pricing-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pricing-content {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.2rem 3.8rem 1.1rem;
+}
+
+.pricing-content-centered {
+    text-align: center;
+}
+
+.pricing-heading {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-family: 'Celestial Silence Regular', 'Dancing Script', cursive;
+    font-size: clamp(3.2rem, 6vw, 5.2rem);
+    line-height: 1;
+    color: currentColor;
+}
+
+.rate-list,
+.supplement-group,
+.rate-block {
+    margin-bottom: 0.95rem;
+}
+
+.rate-block:last-child,
+.supplement-group:last-child,
+.rate-list:last-child {
+    margin-bottom: 0;
+}
+
+.rate-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.rate-row span:first-child {
+    font-size: clamp(1rem, 2vw, 1.9rem);
+}
+
+.rate-list-large .rate-row span:first-child {
+    font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+}
+
+.rate-row strong {
+    font-size: clamp(1rem, 1.7vw, 1.55rem);
+    white-space: nowrap;
+}
+
+.rate-line {
+    flex: 1;
+    min-width: 2rem;
+    border-bottom: 3px solid currentColor;
+    transform: translateY(-0.22rem);
+}
+
+.pricing-note,
+.pricing-desc,
+.rate-sub,
+.rate-meta {
+    margin: 0.3rem 0 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.pricing-note {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.pricing-note-dark {
+    color: #152356;
+}
+
+.pricing-desc {
+    max-width: 29rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.rate-sub {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rate-meta {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.supplement-group h3 {
+    margin: 0 0 0.45rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: currentColor;
+}
+
+.pricing-card-green .pricing-content {
+    max-width: 50rem;
+}
+
+.pricing-card-green .rate-row span:first-child,
+.pricing-card-orange .rate-row span:first-child {
+    font-size: clamp(0.98rem, 1.6vw, 1.35rem);
+}
+
+.tarifs-top {
+    display: block;
+    width: fit-content;
+    margin: 1.25rem auto 1.75rem;
+    color: #F3B486;
+    font-size: 5.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1;
+    text-shadow: 0 1px 0 #F3B486;
+    animation: tarifsBounceUp 1.8s infinite;
+}
+
+@keyframes tarifsBounceUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 900px) {
+    .tarifs-page {
+        padding-top: 0;
+    }
+
+    .tarifs-hero-card-wrap {
+        width: min(760px, 100%);
+        gap: 1rem;
+    }
+
+    .tarifs-hero-thumb {
+        width: 13rem;
+        flex-basis: 13rem;
+    }
+
+    .tarifs-hero-thumb img {
+        height: 12rem;
+    }
+
+    .tarifs-category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .season-tabs {
+        width: 100%;
+    }
+
+    .season-tabs span {
+        font-size: 0.72rem;
+        min-height: 3rem;
+    }
+
+    .pricing-content {
+        padding: 1rem 2.6rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .tarifs-hero {
+        padding-bottom: 1.6rem;
+    }
+
+    .tarifs-hero-bg {
+        height: 18rem;
+    }
+
+    .tarifs-hero-card-wrap {
+        flex-direction: column;
+        align-items: center;
+        margin-top: -2rem;
+        padding: 0 1rem;
+    }
+
+    .tarifs-hero-thumb,
+    .tarifs-hero-card {
+        width: 100%;
+        max-width: 26rem;
+    }
+
+    .tarifs-hero-card {
+        min-height: 11rem;
+        margin-top: 0.8rem;
+        margin-left: 0;
+        padding: 1.7rem 1.4rem 1.5rem 1.8rem;
+    }
+
+    .tarifs-hero-thumb {
+        flex-basis: auto;
+    }
+
+    .tarifs-intro {
+        padding-top: 1.2rem;
+    }
+
+    .tarifs-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tarifs-category-card {
+        width: min(17rem, 100%);
+    }
+
+    .tarifs-period-filter {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tarifs-period-btn {
+        font-size: 0.72rem;
+        height: 2.4rem;
+        min-height: 2.4rem;
+        max-height: 2.4rem;
+    }
+
+    .season-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pricing-card {
+        padding: 1rem 0.8rem;
+    }
+
+    .pricing-card::before,
+    .pricing-card::after {
+        display: none;
+    }
+
+    .pricing-content {
+        padding: 0.85rem 0.7rem;
+    }
+
+    .rate-row {
+        gap: 0.4rem;
+    }
+
+    .supplement-group h3 {
+        font-size: 1.3rem;
+    }
+
+    .tarifs-top {
+        font-size: 4.6rem;
+    }
+}

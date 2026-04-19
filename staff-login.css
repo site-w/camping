@@ -1,0 +1,415 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+.staff-login-page .navbar {
+    background: linear-gradient(to right, #a8d5e8 0%, #d4ebf5 50%, #a8d5e8 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: none;
+}
+
+.staff-login-page .logo-transparent {
+    opacity: 0;
+}
+
+.staff-login-page .logo-solid {
+    opacity: 1;
+}
+
+.staff-login-page .navbar-link {
+    color: #333;
+}
+
+.staff-login-page .navbar-menu {
+    border-top-color: rgba(51, 51, 51, 0.2);
+}
+
+.staff-page {
+    padding: clamp(7rem, 9vw, 9rem) 1.2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-subnav {
+    width: min(1040px, 100%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem;
+    border-radius: 14px;
+    border: 2px solid #de8961;
+    background: #fff8f2;
+}
+
+.admin-subnav-link {
+    text-decoration: none;
+    border: 2px solid #de8961;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #b15d38;
+    padding: 0.45rem 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-subnav-link:hover,
+.admin-subnav-link:focus-visible {
+    background: #de8961;
+    color: #fff;
+    outline: none;
+}
+
+.admin-subnav-link.is-active {
+    background: #de8961;
+    color: #fff;
+}
+
+.staff-card {
+    width: min(520px, 100%);
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #de8961;
+    border-radius: 20px;
+    box-shadow: 0 26px 55px rgba(51, 28, 12, 0.12);
+    padding: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.staff-card.is-admin {
+    width: min(1040px, 100%);
+}
+
+.staff-kicker {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: 'Montserrat', sans-serif;
+    color: #6a7f52;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.staff-card h1 {
+    margin: 0.25rem 0 0.7rem;
+    font-family: 'Montserrat', sans-serif;
+    color: #b15d38;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.staff-intro,
+.staff-help,
+.staff-welcome,
+.staff-details p {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.staff-intro,
+.staff-help {
+    color: #223;
+}
+
+.staff-help {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    opacity: 0.86;
+}
+
+.staff-alert {
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #fde8dd;
+    border: 1px solid #e18964;
+    color: #8d3f1f;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.94rem;
+}
+
+.staff-success {
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #e9f8ef;
+    border: 1px solid #6eb788;
+    color: #256841;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.94rem;
+}
+
+.staff-form {
+    margin-top: 1.2rem;
+    display: grid;
+    gap: 0.72rem;
+}
+
+.staff-form label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #233;
+}
+
+.staff-form input {
+    width: 100%;
+    border: 2px solid #d8c6b6;
+    border-radius: 12px;
+    padding: 0.78rem 0.9rem;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 3rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    transform: translateY(-50%);
+    width: 2.3rem;
+    height: 2.3rem;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #8f725e;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    background: rgba(225, 137, 100, 0.16);
+    color: #de8961;
+    outline: none;
+}
+
+.password-toggle.is-visible {
+    color: #de8961;
+}
+
+.password-toggle-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.staff-form input:focus {
+    outline: none;
+    border-color: #de8961;
+    box-shadow: 0 0 0 4px rgba(225, 137, 100, 0.22);
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 2px solid #de8961;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+    margin-top: 0.6rem;
+    background: #de8961;
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background: #f4e7d4;
+    color: #de8961;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #de8961;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    background: #f4e7d4;
+}
+
+.staff-welcome {
+    margin-top: 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #223;
+}
+
+.staff-details {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: 1px solid #ead9c9;
+    background: #fffaf4;
+}
+
+.staff-actions {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.admin-destination-panel {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ead9c9;
+}
+
+.admin-destination-panel h2 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #b15d38;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.admin-form {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.admin-form-grid {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.admin-form-grid label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #223;
+}
+
+.admin-form-grid input,
+.admin-form-grid textarea {
+    width: 100%;
+    border: 2px solid #d8c6b6;
+    border-radius: 12px;
+    padding: 0.72rem 0.86rem;
+    font-size: 0.96rem;
+    font-family: 'Open Sans', sans-serif;
+    background: #fff;
+}
+
+.admin-form-grid textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.admin-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.2rem;
+}
+
+.admin-checkbox input {
+    width: auto;
+}
+
+.admin-form-actions {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.admin-table-wrap {
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.admin-table th,
+.admin-table td {
+    border: 1px solid #ead9c9;
+    padding: 0.7rem;
+    vertical-align: top;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.84rem;
+}
+
+.admin-table th {
+    background: #fff2e8;
+    color: #7b462a;
+}
+
+.admin-table td p {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: #445;
+}
+
+.admin-row-actions {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.admin-row-actions .btn-secondary,
+.admin-row-actions .btn-primary {
+    min-height: 36px;
+    font-size: 0.84rem;
+    padding: 0.4rem 0.7rem;
+}
+
+.admin-row-actions form {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .staff-page {
+        padding-top: 6.4rem;
+        padding-bottom: 3rem;
+    }
+
+    .admin-subnav {
+        justify-content: flex-start;
+    }
+
+    .staff-card {
+        border-radius: 16px;
+    }
+
+    .admin-table {
+        min-width: 640px;
+    }
+}

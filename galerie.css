@@ -1,0 +1,43 @@
+.galerie-page {
+    width: min(1200px, 95vw);
+    margin: 0 auto;
+    padding: 2rem 0 2.5rem;
+    background: #fff;
+}
+.galerie-title {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #e18964;
+    margin-bottom: 2.2rem;
+}
+.galerie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.3rem;
+}
+.galerie-item {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(30,40,60,0.08);
+    background: #f7fbfe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1/1;
+}
+.galerie-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(.4,1.6,.6,1), box-shadow 0.25s;
+    cursor: pointer;
+}
+
+.galerie-item img:hover {
+    transform: scale(1.07) rotate(-1deg);
+    box-shadow: 0 8px 32px rgba(30,40,60,0.18);
+    z-index: 2;
+}

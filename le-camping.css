@@ -1,0 +1,592 @@
+/* Nouvelle section valeurs sans cadre, avec icônes SVG */
+.values-grid.no-card {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 2.5rem 2.5rem;
+	margin-top: 2.2rem;
+	width: 100%;
+}
+.value-block {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	width: 220px;
+	max-width: 100vw;
+	text-align: center;
+	background: none;
+	box-shadow: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+.value-svg {
+	width: 190px;
+	height: 190px;
+	margin-bottom: 1.1rem;
+	display: block;
+}
+.value-block h3 {
+	font-family: 'Montserrat', sans-serif;
+	color: #1a1a3a;
+	font-size: 1.35rem;
+	font-weight: 800;
+	margin: 0 0 0.5rem 0;
+}
+.value-block p {
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 0.8rem;
+	margin: 0;
+}
+@media (max-width: 900px) {
+	.values-grid.no-card {
+		flex-direction: column;
+		align-items: center;
+		gap: 1.5rem;
+	}
+	.value-block {
+		width: 100%;
+		max-width: 340px;
+	}
+	.value-svg {
+		width: 100px;
+		height: 100px;
+	}
+}
+/* Bouton hero identique à boutique */
+.boutique-carousel-btn {
+	display: inline-block;
+	background: #e18964;
+	color: #fff;
+	border: none;
+	border-radius: 999px;
+	padding: 0.7rem 2.2rem;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 1.18rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	box-shadow: 0 2px 8px rgba(225,137,100,0.08);
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.18s, color 0.18s;
+}
+.boutique-carousel-btn:hover,
+.boutique-carousel-btn:focus-visible {
+	background: #f6dfd3;
+	color: #ad5d39;
+	outline: none;
+}
+/* Nouvelle grille histoire en quinconce */
+.history-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2.5rem 2.5rem;
+	max-width: 1100px;
+	margin: 0 auto 2.5rem auto;
+}
+.history-img {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+}
+.history-img img {
+	width: 340px;
+	height: auto;
+	max-width: 100%;
+	display: block;
+	box-shadow: none;
+	border: none;
+	background: none;
+	padding: 0;
+	margin: 0;
+}
+.history-txt {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 1rem;
+	margin: 0;
+}
+.history-txt h3 {
+	font-family: 'Montserrat', sans-serif;
+	color: #b35f30;
+	font-size: 2rem;
+	margin: 0 0 0.2rem 0;
+	font-weight: 700;
+}
+.history-txt p {
+	margin: 0 0 1.25rem 0;
+}
+@media (max-width: 900px) {
+	.history-grid {
+		grid-template-columns: 1fr;
+		gap: 1.2rem;
+	}
+	.history-img img {
+		width: 100%;
+		max-width: 100%;
+	}
+}
+/* Disposition en quinconce pour la section histoire */
+.quinconce {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 1.5rem;
+	margin-bottom: 2.5rem;
+}
+.quinconce.reverse {
+	flex-direction: row-reverse;
+}
+@media (max-width: 900px) {
+	.quinconce, .quinconce.reverse {
+		flex-direction: column !important;
+		gap: 1rem;
+		margin-bottom: 2.2rem;
+	}
+}
+/* Import de la police Celestial Silence */
+@font-face {
+	font-family: 'Celestial Silence';
+	src: url('https://fonts.cdnfonts.com/s/104633/CelestialSilence.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
+
+/* Style spécifique pour les h2 de l'histoire et des valeurs */
+.camping-script-title {
+	font-family: 'Celestial Silence', cursive, sans-serif;
+	font-size: 7rem;
+	font-weight: normal;
+	line-height: 1;
+	color: #b35f30;
+	margin: 0.5rem 0 1.2rem 0;
+	letter-spacing: 0.02em;
+	text-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+/* HERO */
+.camping-hero {
+	position: relative;
+	left: 50%;
+	right: 50%;
+	width: 100vw;
+	min-width: 100vw;
+	max-width: 100vw;
+	margin-left: -50vw;
+	margin-right: -50vw;
+	min-height: 100svh;
+	height: calc(100svh - 90px); /* 100svh moins la navbar sticky, svh = small viewport height pour mobile */
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 0;
+	box-sizing: border-box;
+}
+.camping-hero-bg {
+	position: absolute;
+	top: 0; left: 0; width: 100%; height: 100%;
+	object-fit: cover;
+	object-position: center center;
+	z-index: 0;
+}
+.camping-hero-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.camping-hero-content {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+}
+.camping-hero-content h1 {
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+	font-size: clamp(2.2rem, 5vw, 3.6rem);
+	font-weight: 800;
+	line-height: 1.1;
+	text-shadow: 0 6px 20px rgba(0,0,0,0.45);
+	margin: 0;
+}
+
+/* HISTOIRE */
+.camping-history {
+	background: #fff;
+	padding: 3.5rem 0 2.5rem 0;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto 4.5rem auto;
+}
+.camping-script-title {
+	font-family: 'Dancing Script', cursive;
+	color: #b35f30;
+	font-size: 7.5rem;
+	text-align: center;
+	margin-bottom: 2.2rem;
+	font-weight: 700;
+}
+.history-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.5rem 2.5rem;
+	justify-content: center;
+	margin-bottom: 2.5rem;
+}
+.history-item {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 1.5rem;
+	max-width: 480px;
+	background: #f8f8f8;
+	border-radius: 0;
+	box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+	padding: 1.2rem 1.5rem;
+}
+.history-polaroid {
+	background: #fff;
+	border: 3px solid #e1c7a0;
+	border-radius: 0;
+	box-shadow: 0 4px 18px rgba(179,95,48,0.08);
+	padding: 0.5rem;
+	width: 120px;
+	min-width: 120px;
+	height: 120px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 0.5rem;
+}
+.history-polaroid img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 0;
+}
+.history-text h3 {
+	font-family: 'Montserrat', sans-serif;
+	color: #b35f30;
+	font-size: 1.25rem;
+	margin: 0.5rem 0 0.2rem 0;
+	font-weight: 700;
+}
+.history-text p {
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 1rem;
+	margin: 0 0 0.7rem 0;
+}
+.history-cta-wrap {
+	text-align: center;
+	margin-top: 1.5rem;
+}
+.camping-pill-btn {
+	background: #e18964;
+	color: #fff;
+	border: none;
+	border-radius: 0;
+	padding: 0.7rem 2.2rem;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(225,137,100,0.08);
+	transition: background 0.18s;
+}
+.camping-pill-btn:hover {
+	background: #b35f30;
+}
+
+/* VALEURS */
+.camping-values {
+	background: #f8e9d9;
+	padding: 3.5rem 0 2.5rem 0;
+	width: 100vw;
+	max-width: 100vw;
+	margin: 0 calc(50% - 50vw);
+	overflow-x: hidden;
+}
+.values-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.2rem 2.2rem;
+	justify-content: center;
+	margin-top: 2.2rem;
+}
+.value-card {
+	background: #fff;
+	box-shadow: 0 2px 10px rgba(179,95,48,0.07);
+	padding: 1.2rem 1.5rem;
+	width: 180px;
+	min-width: 160px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.value-icon {
+	font-size: 2.5rem;
+	margin-bottom: 0.7rem;
+}
+.value-card h3 {
+	font-family: 'Montserrat', sans-serif;
+	color: #b35f30;
+	font-size: 1.15rem;
+	margin: 0 0 0.2rem 0;
+	font-weight: 700;
+}
+.value-card p {
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 0.98rem;
+	margin: 0;
+}
+
+/* PETIT TRUC EN PLUS */
+.camping-plus {
+	background: #fff;
+	padding: 3.5rem 0 2.5rem 0;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.plus-block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.2rem;
+	align-items: center;
+	justify-content: center;
+	margin-top: 2.2rem;
+}
+.plus-img {
+	width: 400px;
+	height: 460px;
+	object-fit: cover;
+	border-radius: 0;
+	box-shadow: 0 2px 10px rgba(179,95,48,0.07);
+}
+.plus-text {
+	max-width: 420px;
+}
+.plus-text h3 {
+	font-family: 'Montserrat', sans-serif;
+	color: #b35f30;
+	font-size: 1.25rem;
+	margin: 0 0 0.2rem 0;
+	font-weight: 700;
+}
+.plus-text p {
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 1rem;
+	margin: 0;
+}
+
+/* AVIS */
+.camping-reviews {
+	background: #fff;
+	padding: 3.5rem 0 2.5rem 0;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.reviews-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.2rem;
+	justify-content: center;
+	margin-top: 2.2rem;
+}
+.review-card {
+	background: #f8f8f8;
+	border-radius: 0;
+	box-shadow: 0 2px 8px rgba(179,95,48,0.07);
+	padding: 1.1rem 1.3rem;
+	width: 180px;
+	min-width: 160px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.review-note {
+	font-family: 'Montserrat', sans-serif;
+	color: #b35f30;
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin-bottom: 0.2rem;
+}
+.review-stars {
+	color: #e18964;
+	font-size: 1.1rem;
+	margin-bottom: 0.5rem;
+}
+.review-msg {
+	font-family: 'Open Sans', sans-serif;
+	color: #222;
+	font-size: 0.98rem;
+	margin: 0;
+}
+.reviews-cta-wrap {
+	text-align: center;
+	margin-top: 1.5rem;
+}
+
+/* GALERIE PHOTO */
+.camping-gallery {
+	background: #fff;
+	padding: 3.5rem 0 2.5rem 0;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-template-rows: repeat(2, 120px);
+	gap: 1.2rem;
+	margin-top: 2.2rem;
+}
+.gallery-block {
+	background: #e1e8ef;
+	border-radius: 0;
+	box-shadow: 0 2px 8px rgba(179,95,48,0.04);
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* ===== AVIS (identique à index) ===== */
+.avis-section { background: #fff; }
+.avis-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    margin: 0 auto;
+}
+.avis-card {
+    background: #DFF1FC;
+    border: 2px solid #6DACDE;
+    border-radius: 16px;
+    padding: 0.9rem 0.85rem 1rem;
+    width: 17rem;
+    height: 18.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    box-shadow: 3px 4px 0 rgba(94, 102, 166, 0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.avis-card:hover { transform: translateY(-4px); box-shadow: 5px 8px 0 rgba(94, 102, 166, 0.5); }
+.avis-score {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #de8961;
+    align-self: center;
+    line-height: 1;
+}
+.avis-peaks {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 0;
+}
+.avis-peaks img {
+    width: 2.5rem;
+		display: inline-block;
+		margin-left: auto;
+		margin-right: auto;
+}
+.avis-peaks img.is-empty {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+.avis-author-pill {
+    align-self: center;
+    margin-top: 0.45rem;
+    background: #e7dcc9;
+    border: 0.1875rem solid #de8961;
+    border-radius: 999px;
+    width: 7rem;
+    min-width: 7rem;
+    max-width: 7rem;
+    flex: 0 0 7rem;
+    height: 2.9375rem;
+    min-height: 2.9375rem;
+    max-height: 2.9375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+    color: #de8961;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.avis-card p {
+    margin-top: 0.55rem;
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.8rem;
+    color: #23386b;
+    line-height: 1.25;
+    text-align: left;
+}
+.btn-outline-orange {
+	display: inline-block;
+	border: 2px solid #E18964;
+	color: #F4E7D4;
+	background: #E18964;
+	padding: 0.82rem 1.3rem;
+	border-radius: 18px;
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 700;
+	font-size: 1rem;
+	letter-spacing: 1px;
+	text-decoration: none;
+	text-align: center;
+	transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+	cursor: pointer;
+}
+.btn-outline-orange:hover {
+	background: #F4E7D4;
+	border-color: #E18964;
+	color: #E18964;
+}
+.avis-btn {
+	margin-top: 2rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+@media (max-width: 900px) {
+	.history-list, .values-grid, .reviews-list, .plus-block {
+		flex-direction: column;
+		align-items: center;
+	}
+	.gallery-grid {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: repeat(4, 120px);
+	}
+}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap');
